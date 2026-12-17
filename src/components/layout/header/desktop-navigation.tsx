@@ -38,7 +38,7 @@ export function DesktopNavigation({
             <NavigationMenuLink
               active={link.hash === activeHash}
               aria-current={link.hash === activeHash ? "location" : undefined}
-              render={<Link href={{ hash: link.hash }} />}
+              render={<Link href={{ pathname: "/", hash: link.hash }} />}
             >
               {link.label}
             </NavigationMenuLink>

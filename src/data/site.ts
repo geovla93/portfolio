@@ -3,9 +3,10 @@
 export const site = {
   url: "https://geovla.dev",
   name: "George Vlassis",
-  title: "George Vlassis — Portfolio | CTO at Cyberscope",
+  title: "George Vlassis — CTO & VP of Product at Cyberscope",
   description:
-    "George Vlassis is a software engineer and CTO & VP of Product at Cyberscope in Ioannina, Greece. Explore his work in full-stack development and blockchain security.",
+    "George Vlassis leads blockchain security engineering and product at Cyberscope in Ioannina, Greece. Explore his work on Cyberscan and Cyberscan AI.",
+  email: "geovla.dev@gmail.com",
   language: "en",
   locale: "en_US",
 } as const;

@@ -15,7 +15,7 @@ export function About() {
           id="about-title"
           className="max-w-sm text-4xl leading-tight tracking-tight text-balance sm:text-5xl md:col-span-5"
         >
-          Engineering and product, under one title
+          How I work
         </h2>
         <div className="md:col-span-7">
           <div className="max-w-lg space-y-4 leading-relaxed text-pretty">
@@ -28,8 +28,8 @@ export function About() {
               I came to the role from the code. For two and a half years I built
               the company&apos;s web platform in Next.js, Node.js, and MongoDB,
               and audited Solidity contracts for the vulnerabilities that put
-              DeFi and NFT projects at risk. I still build products end to end,
-              from the interface down to the contracts.
+              DeFi and NFT projects at risk. Today I use AI coding agents to
+              implement features and review every code change my team makes.
             </p>
           </div>
 

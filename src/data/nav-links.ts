@@ -4,8 +4,8 @@ export type NavLink = {
 };
 
 export const navLinks = [
-  { label: "About", hash: "about" },
+  { label: "Work", hash: "projects" },
   { label: "Experience", hash: "experience" },
-  { label: "Projects", hash: "projects" },
+  { label: "About", hash: "about" },
   { label: "Contact", hash: "contact" },
 ] as const satisfies NavLink[];

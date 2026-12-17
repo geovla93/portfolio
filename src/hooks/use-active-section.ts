@@ -1,3 +1,4 @@
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 /**
@@ -8,6 +9,7 @@ import { useEffect, useState } from "react";
 export function useActiveSection(ids: readonly string[]) {
   const [activeId, setActiveId] = useState<string | null>(null);
   // Callers map their links on every render, so compare by content.
+  const pathname = usePathname();
   const key = ids.join(" ");
 
   useEffect(() => {
@@ -42,7 +44,7 @@ export function useActiveSection(ids: readonly string[]) {
       window.removeEventListener("scroll", scheduleUpdate);
       window.removeEventListener("resize", scheduleUpdate);
     };
-  }, [key]);
+  }, [key, pathname]);
 
-  return activeId;
+  return pathname.startsWith("/projects/") ? "projects" : activeId;
 }

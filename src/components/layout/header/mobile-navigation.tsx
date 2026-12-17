@@ -45,7 +45,7 @@ export function MobileNavigation({
             {navLinks.map((link) => (
               <li key={link.hash}>
                 <ButtonLink
-                  href={{ hash: link.hash }}
+                  href={{ pathname: "/", hash: link.hash }}
                   variant={link.hash === activeHash ? "secondary" : "ghost"}
                   aria-current={
                     link.hash === activeHash ? "location" : undefined

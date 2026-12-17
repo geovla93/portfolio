@@ -1,4 +1,5 @@
 import { ArrowUpRightIcon } from "lucide-react";
+import { site } from "@/data/site";
 import Link from "next/link";
 
 import { ContactForm } from "@/components/contact-form";
@@ -16,12 +17,17 @@ export function Contact() {
         id="contact-title"
         className="text-4xl leading-tight tracking-tight text-balance sm:text-5xl"
       >
-        Hiring, or building something?
+        Get in touch
       </h2>
       <p className="text-muted-foreground mt-3 max-w-lg leading-relaxed text-pretty">
-        Whether it&apos;s a technical leadership role or a product you need
-        built, send me a message. It comes straight to my inbox, and I&apos;ll
-        get back to you by email.
+        Email me at{" "}
+        <a
+          className="text-primary underline underline-offset-4"
+          href={`mailto:${site.email}`}
+        >
+          {site.email}
+        </a>{" "}
+        or use the form below.
       </p>
 
       <div className="mt-10 grid gap-10 md:grid-cols-12 md:gap-12">

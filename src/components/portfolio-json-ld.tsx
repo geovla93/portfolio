@@ -1,3 +1,4 @@
+import { work } from "@/data/work";
 import { currentRole, experiences } from "@/data/experiences";
 import { projects, type Project } from "@/data/projects";
 import { site } from "@/data/site";
@@ -59,7 +60,15 @@ const jsonLd = {
       inLanguage: site.language,
       isPartOf: { "@id": websiteId },
       mainEntity: { "@id": personId },
-      mentions: projectEntities.map((project) => ({ "@id": project["@id"] })),
+      mentions: [
+        ...projectEntities.map((project) => ({ "@id": project["@id"] })),
+        ...work.map((s) => ({
+          "@type": "Article",
+          url: site.url + "/projects/" + s.slug,
+          headline: s.title + " at Cyberscope",
+          author: { "@id": personId },
+        })),
+      ],
     },
     ...projectEntities,
   ],

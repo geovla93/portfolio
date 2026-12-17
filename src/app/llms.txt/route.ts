@@ -1,3 +1,4 @@
+import { work } from "@/data/work";
 import { experiences, formatMonth } from "@/data/experiences";
 import { navLinks } from "@/data/nav-links";
 import { projects, type Project } from "@/data/projects";
@@ -12,7 +13,7 @@ export function GET() {
     "",
     `> ${site.description}`,
     "",
-    "This single-page portfolio covers professional experience, shipped software projects, and contact information.",
+    "This portfolio covers professional experience, shipped software projects, and contact information.",
     "",
     "## Portfolio",
     "",
@@ -27,7 +28,14 @@ export function GET() {
         `- ${role.title}, ${role.company} (${formatMonth(role.start)} – ${"end" in role ? formatMonth(role.end) : "Present"}): ${role.summary}`,
     ),
     "",
-    "## Projects",
+    "## Cyberscope case studies",
+    "Cyberscope owns both products. George Vlassis describes his contributions below.",
+    ...work.map(
+      (s) =>
+        `- [${s.title}](${site.url}/projects/${s.slug}) — ${s.role}. ${s.description}`,
+    ),
+    "",
+    "## Personal projects",
     "",
     ...projects.flatMap((project: Project) => [
       `- [${project.title}](${site.url}/#project-${project.id}): ${project.summary}`,

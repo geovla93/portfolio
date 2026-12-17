@@ -1,103 +1,22 @@
-import { ArrowUpRightIcon } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight, ArrowRight } from "lucide-react";
+import { projects } from "@/data/projects";
+import { work, type Study } from "@/data/work";
+import { Walkthrough } from "@/components/walkthrough";
 
-import { ButtonLink } from "@/components/button-link";
-import { GithubIcon } from "@/components/icons/github";
-import { projects, type Project as ProjectType } from "@/data/projects";
-
-const countWords = ["No", "One", "Two", "Three", "Four", "Five", "Six"];
-
-function ProjectItem({
-  id,
-  title,
-  summary,
-  image,
-  imageAlt,
-  address,
-  specs,
-  decisions,
-  technologies,
-  live,
-  githubUrl,
-}: ProjectType) {
-  const titleId = `project-${id}-title`;
-
-  return (
-    <article
-      id={`project-${id}`}
-      aria-labelledby={titleId}
-      className="grid gap-6 md:grid-cols-12 md:gap-8"
-    >
-      <div className="bg-muted relative aspect-21/10 overflow-hidden rounded-lg border md:sticky md:top-20 md:col-span-7 md:self-start">
-        <Image
-          src={image}
-          alt={imageAlt}
-          fill
-          sizes="(min-width: 1024px) 560px, (min-width: 768px) 58vw, 100vw"
-          className="object-cover"
-        />
-      </div>
-
-      <div className="md:col-span-5">
-        <h3 id={titleId} className="text-xl font-semibold tracking-tight">
-          {title}
-        </h3>
-        <p className="text-muted-foreground mt-1 font-mono text-xs">
-          {address}
-        </p>
-        <p className="mt-3 leading-relaxed text-pretty">{summary}</p>
-
-        <dl className="mt-6 divide-y border-y text-sm">
-          {specs.map(({ label, value }) => (
-            <div key={label} className="grid grid-cols-[7.5rem_1fr] gap-4 py-2">
-              <dt className="text-muted-foreground">{label}</dt>
-              <dd className="leading-snug">{value}</dd>
-            </div>
-          ))}
-        </dl>
-
-        {decisions && (
-          <div className="mt-6">
-            <h4 className="text-sm font-medium">Engineering decisions</h4>
-            <ul className="text-muted-foreground mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed">
-              {decisions.map((decision) => (
-                <li key={decision}>{decision}</li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        <p className="text-muted-foreground mt-6 font-mono text-xs">
-          {technologies.join(" · ")}
-        </p>
-
-        <div className="mt-6 flex flex-wrap gap-3">
-          {live && (
-            <ButtonLink
-              href={live.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-describedby={titleId}
-            >
-              {live.label}
-              <ArrowUpRightIcon />
-            </ButtonLink>
-          )}
-          {githubUrl && (
-            <ButtonLink
-              href={githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              variant="outline"
-              aria-describedby={titleId}
-            >
-              <GithubIcon aria-hidden="true" className="size-4" />
-              View code
-            </ButtonLink>
-          )}
-        </div>
-      </div>
-    </article>
+export function ProductView({ study }: { study: Study }) {
+  return study.slug === "cyberscan" ? (
+    <Walkthrough />
+  ) : (
+    <Image
+      src={study.image}
+      alt="Cyberscope’s public introduction to AI smart contract audits"
+      width={1440}
+      height={900}
+      sizes="(min-width: 768px) 620px, 100vw"
+      className="w-full rounded-xl"
+    />
   );
 }
 
@@ -105,23 +24,73 @@ export function Projects() {
   return (
     <section
       id="projects"
-      aria-labelledby="projects-title"
-      className="border-t py-16 sm:py-24"
+      aria-labelledby="work-title"
+      className="border-t pt-10 pb-20"
     >
-      <h2
-        id="projects-title"
-        className="text-4xl leading-tight tracking-tight text-balance sm:text-5xl"
-      >
-        Shipped work, and how it&apos;s built
+      <h2 id="work-title" className="text-4xl tracking-tight sm:text-5xl">
+        Selected work
       </h2>
-      <p className="text-muted-foreground mt-3 max-w-lg leading-relaxed">
-        {countWords[projects.length] ?? projects.length} live products: what
-        each one does, how it&apos;s built, and where to try it.
-      </p>
-
-      <div className="mt-10 space-y-16">
-        {projects.map((project) => (
-          <ProjectItem key={project.id} {...project} />
+      {work.map((study) => (
+        <article
+          key={study.slug}
+          className="grid items-start gap-5 border-b py-12 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-10 md:py-14"
+        >
+          <div className="md:sticky md:top-24 md:pt-3">
+            <h3 className="text-3xl font-medium tracking-tight lg:text-4xl">
+              {study.title}
+            </h3>
+            <p className="text-primary mt-2 text-sm">
+              {study.role} at Cyberscope
+            </p>
+            <p className="my-5 leading-relaxed text-pretty">{study.summary}</p>
+            <Link
+              className="hover:text-primary group inline-flex items-center gap-2 py-2 font-medium"
+              href={`/projects/${study.slug}`}
+            >
+              Read case study <span className="sr-only">for {study.title}</span>
+              <ArrowRight className="size-4 group-hover:translate-x-1 motion-safe:transition-transform" />
+            </Link>
+          </div>
+          <ProductView study={study} />
+        </article>
+      ))}
+      <h3 className="mt-14 text-2xl tracking-tight">Personal projects</h3>
+      <div className="mt-6 grid gap-8 sm:grid-cols-3">
+        {projects.map((p) => (
+          <article id={`project-${p.id}`} key={p.id}>
+            <a className="group block" href={p.live.url}>
+              <div className="overflow-hidden rounded-lg">
+                <Image
+                  src={p.image}
+                  width={600}
+                  height={375}
+                  sizes="(min-width:640px) 300px,100vw"
+                  alt={p.imageAlt}
+                  className="aspect-[8/5] w-full object-cover duration-500 group-hover:scale-105 motion-safe:transition-transform"
+                />
+              </div>
+              <h4 className="group-hover:text-primary mt-4 flex items-center justify-between text-xl tracking-tight">
+                {p.title}
+                <ArrowUpRight className="size-5" />
+              </h4>
+            </a>
+            <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
+              {p.summary}
+            </p>
+            <details className="mt-3 text-sm">
+              <summary className="text-primary cursor-pointer py-2">
+                Technical details
+              </summary>
+              <div>
+                {p.specs.map((s) => (
+                  <p key={s.label} className="py-1">
+                    <strong>{s.label}</strong> {s.value}
+                  </p>
+                ))}
+                <p className="mt-3">{p.technologies.join(" · ")}</p>
+              </div>
+            </details>
+          </article>
         ))}
       </div>
     </section>

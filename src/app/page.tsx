@@ -37,9 +37,9 @@ export default function HomePage() {
     >
       <PortfolioJsonLd />
       <Hero />
-      <About />
-      <Experience />
       <Projects />
+      <Experience />
+      <About />
       <Contact />
     </main>
   );
