@@ -1,54 +1,61 @@
 {
-  "version": 2,
   "skills": {
     "agent-browser": {
-      "source": "vercel-labs/agent-browser",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/agent-browser/SKILL.md",
-      "computedHash": ""
+      "source": "vercel-labs/agent-browser",
+      "sourceType": "github"
     },
     "building-components": {
-      "source": "vercel/components.build",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/building-components/SKILL.md",
-      "computedHash": ""
+      "source": "vercel/components.build",
+      "sourceType": "github"
     },
     "impeccable": {
-      "source": "pbakaus/impeccable",
       "commit": "d41d9860b0094dcb68030657da63461212835aaa",
-      "sourceType": "github",
+      "computedHash": "077889e9782761360c17acbc2522af320d0dd0f928b09cd90884fa304f443a34",
       "skillPath": ".agents/skills/impeccable/SKILL.md",
-      "computedHash": "077889e9782761360c17acbc2522af320d0dd0f928b09cd90884fa304f443a34"
+      "source": "pbakaus/impeccable",
+      "sourceType": "github"
     },
     "improve": {
-      "source": "shadcn/improve",
-      "sourceType": "github",
+      "computedHash": "9e8fe9ea4f9a0e4155801d1624e38ca23798467bb88b447efaa5120f7b1fe802",
       "skillPath": "skills/improve/SKILL.md",
-      "computedHash": "9e8fe9ea4f9a0e4155801d1624e38ca23798467bb88b447efaa5120f7b1fe802"
+      "source": "shadcn/improve",
+      "sourceType": "github"
+    },
+    "modern-web-guidance": {
+      "commit": "f86bda736bdb4cf7391e097b74adb0c2c8b700d0",
+      "computedHash": "cea4e1fd92b904de76fde0c8509b57ee371872d132aedcf67ba343579371d5f9",
+      "skillPath": "skills/modern-web-guidance/SKILL.md",
+      "source": "GoogleChrome/modern-web-guidance",
+      "sourceType": "github"
     },
     "nextjs-app-architecture": {
-      "source": "aurorascharff/nextjs-app-architecture-skill",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "SKILL.md",
-      "computedHash": ""
+      "source": "aurorascharff/nextjs-app-architecture-skill",
+      "sourceType": "github"
     },
     "vercel-composition-patterns": {
-      "source": "vercel-labs/agent-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/composition-patterns/SKILL.md",
-      "computedHash": ""
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
     },
     "vercel-react-best-practices": {
-      "source": "vercel-labs/agent-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/react-best-practices/SKILL.md",
-      "computedHash": ""
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
     },
     "web-design-guidelines": {
-      "source": "vercel-labs/agent-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/web-design-guidelines/SKILL.md",
-      "computedHash": ""
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
