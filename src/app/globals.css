@@ -2,6 +2,8 @@
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
+/* shadcn/ui's Tabs styles expect this name; Base UI sets data-orientation. */
+@custom-variant data-horizontal (&[data-orientation="horizontal"]);
 
 :root {
   --radius: 0.625rem;
@@ -137,13 +139,11 @@ header a[aria-current="location"] {
 }
 @media (prefers-reduced-motion: no-preference) {
   .intro,
-  .preview,
-  details[open] > div {
+  .preview {
     animation: enter 0.4s ease-out both;
   }
   header a,
-  button,
-  summary {
+  button {
     transition:
       color 0.2s,
       background-color 0.2s,
@@ -170,19 +170,6 @@ header a[aria-current="location"] {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  @supports (interpolate-size: allow-keywords) {
-    details::details-content {
-      interpolate-size: allow-keywords;
-      block-size: 0;
-      overflow: clip;
-      transition:
-        block-size 240ms ease,
-        content-visibility 240ms allow-discrete;
-    }
-    details[open]::details-content {
-      block-size: auto;
-    }
-  }
   header a[aria-current="location"] {
     animation: underline-link 240ms ease-out;
   }

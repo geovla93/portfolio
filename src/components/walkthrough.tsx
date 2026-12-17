@@ -1,98 +1,51 @@
-"use client";
-import Image from "next/image";
-import { useState } from "react";
+import { ArrowUpRightIcon } from "lucide-react";
 
-const profile = "https://app.cyberscope.io/audits/coinscope";
-const contract = "0xd41c4805a9a3128f9f7a7074da25965371ba50d5";
-const views = [
-  [
-    "Security",
-    "coinscope",
-    "Coinscope’s security assessment brings the audit and contract checks together.",
-    profile + "#security",
-  ],
-  [
-    "Supply",
-    "holders",
-    "The decentralization section shows how much of the Coinscope supply has been burned.",
-    profile + "#decentralisation",
-  ],
-  [
-    "Token scan",
-    "scan",
-    "A live scan takes a network and contract address. These example inputs come from Coinscope’s public profile.",
-    profile,
-  ],
-  [
-    "CoinMarketCap",
-    "listing",
-    "The Cyberscope icon under Audits links the Coinscope listing to its Cyberscan profile.",
-    "https://coinmarketcap.com/currencies/coinscope/",
-  ],
-];
+import { ProductCapture } from "@/components/product-capture";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import type { Study } from "@/data/work";
 
-export function Walkthrough() {
-  const [index, select] = useState(0);
-  const [label, image, caption, url] = views[index];
+type WalkthroughProps = {
+  title: string;
+  views: Study["views"];
+};
+
+export function Walkthrough({ title, views }: WalkthroughProps) {
   return (
-    <figure>
-      <div
-        role="group"
-        aria-label="Coinscope walkthrough"
-        className="mb-3 grid grid-cols-2 text-sm sm:flex sm:gap-x-5"
+    <Tabs defaultValue={views[0].label} className="gap-4">
+      {/* 44px tall on touch-sized screens. */}
+      <TabsList
+        aria-label={`${title} walkthrough`}
+        className="w-full group-data-horizontal/tabs:h-11 sm:w-fit md:group-data-horizontal/tabs:h-9"
       >
-        {views.map(([name], i) => (
-          <button
-            type="button"
-            className="hover:text-primary aria-pressed:border-primary aria-pressed:text-primary cursor-pointer border-b-2 border-transparent py-3"
-            key={name}
-            onClick={() => select(i)}
-            aria-pressed={i === index}
-          >
-            {name}
-          </button>
+        {views.map(({ label }) => (
+          <TabsTrigger key={label} value={label} className="px-4">
+            {label}
+          </TabsTrigger>
         ))}
-      </div>
-      {image === "scan" ? (
-        <div className="preview bg-muted grid aspect-[8/5] content-center gap-3 rounded-xl p-5 sm:p-9">
-          <p className="text-xl font-medium tracking-tight">Coinscope</p>
-          <dl className="space-y-3 text-sm">
-            <div>
-              <dt className="text-muted-foreground">Network</dt>
-              <dd>BNB Smart Chain</dd>
-            </div>
-            <div>
-              <dt className="text-muted-foreground">Token contract</dt>
-              <dd className="font-mono break-all select-all">{contract}</dd>
-            </div>
-          </dl>
-        </div>
-      ) : (
-        <a
-          href={url}
-          className="bg-muted grid aspect-[8/5] grid-rows-[minmax(0,1fr)] place-items-center overflow-hidden rounded-xl"
-          aria-label={`Open Coinscope on ${image === "listing" ? "CoinMarketCap" : "Cyberscan"}`}
-        >
-          <Image
-            key={image}
-            className="preview h-full max-h-full w-full object-contain"
-            src={`/images/${image}.png`}
-            width={image === "listing" ? 298 : 1440}
-            height={image === "listing" ? 276 : 900}
-            sizes="(min-width: 768px) 620px, 100vw"
-            alt={`Coinscope · ${label}`}
-          />
-        </a>
-      )}
-      <figcaption
-        className="text-muted-foreground mt-3 text-sm leading-relaxed"
-        aria-live="polite"
-      >
-        {caption}{" "}
-        <a className="underline underline-offset-4" href={url}>
-          {image === "scan" ? "View Coinscope" : `Open ${label}`}
-        </a>
-      </figcaption>
-    </figure>
+      </TabsList>
+      {views.map(({ label, capture, caption, link }) => (
+        // Kept mounted so every caption is in the served HTML.
+        <TabsContent key={label} value={label} keepMounted>
+          <figure className="preview">
+            <ProductCapture
+              capture={capture}
+              sizes="(min-width: 1024px) 960px, 100vw"
+            />
+            <figcaption className="text-muted-foreground mt-3 flex flex-wrap gap-x-3 gap-y-1 leading-relaxed">
+              {caption}
+              {link && (
+                <a
+                  href={link.url}
+                  className="text-foreground inline-flex items-center gap-1 underline underline-offset-4"
+                >
+                  {link.label}
+                  <ArrowUpRightIcon aria-hidden="true" className="size-4" />
+                </a>
+              )}
+            </figcaption>
+          </figure>
+        </TabsContent>
+      ))}
+    </Tabs>
   );
 }

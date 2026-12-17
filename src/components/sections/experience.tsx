@@ -1,3 +1,5 @@
+import { Disclosure } from "@/components/disclosure";
+import { Technologies } from "@/components/technologies";
 import {
   experiences,
   formatMonth,
@@ -27,27 +29,25 @@ function Role({
         <p className="text-muted-foreground">{company}</p>
         <p className="mt-3 max-w-lg leading-relaxed">{summary}</p>
 
-        <details className="mt-4">
-          <summary className="text-primary cursor-pointer py-2 text-sm font-medium">
-            Responsibilities and tools
-          </summary>
-          <div className="mt-6 grid gap-6 sm:grid-cols-2">
-            {scope.map((group) => (
-              <div key={group.label}>
-                <h4 className="text-sm font-medium">{group.label}</h4>
-                <ul className="text-muted-foreground mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed">
-                  {group.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-
-          <p className="text-muted-foreground mt-6 font-mono text-xs">
-            {technologies.join(" · ")}
-          </p>
-        </details>
+        <div className="mt-2">
+          <Disclosure label="Responsibilities and tools" subject={title}>
+            <div className="grid gap-6 pt-3 sm:grid-cols-2">
+              {scope.map((group) => (
+                <div key={group.label}>
+                  <h4 className="text-sm font-medium">{group.label}</h4>
+                  <ul className="text-muted-foreground mt-2 flex list-disc flex-col gap-1.5 pl-5 text-sm leading-relaxed">
+                    {group.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <div className="pt-6 pb-1">
+              <Technologies names={technologies} />
+            </div>
+          </Disclosure>
+        </div>
       </div>
     </li>
   );

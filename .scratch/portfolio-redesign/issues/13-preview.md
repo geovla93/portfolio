@@ -15,3 +15,7 @@ Added the interactive Coinscope security, supply and CoinMarketCap views. Confir
 ## Follow-up
 
 Task 21 added the token scan example using the public Coinscope network and contract. The walkthrough demonstrates inputs without running scans or simulating results.
+
+## Comments
+
+2026-12-17: The guided preview now lives on the case study page only. The homepage shows one capture per product, in the same 5/7 grid as About and Contact. Both products have a walkthrough: Cyberscan shows Security, Supply and Website; Cyberscan AI shows Start, Findings and Assistant, taken from the public demo video. The token scan inputs view was dropped because it wasn't a product capture, and the CoinMarketCap panel moved into its own section.

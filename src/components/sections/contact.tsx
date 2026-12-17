@@ -4,6 +4,13 @@ import Link from "next/link";
 
 import { ContactForm } from "@/components/contact-form";
 import { Card, CardContent } from "@/components/ui/card";
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemTitle,
+} from "@/components/ui/item";
 import { socialLinks } from "@/data/social-links";
 
 export function Contact() {
@@ -31,21 +38,26 @@ export function Contact() {
       </p>
 
       <div className="mt-10 grid gap-10 md:grid-cols-12 md:gap-12">
-        <ul className="divide-y border-y md:col-span-5 md:self-start">
+        <ul className="flex flex-col gap-2 md:col-span-5 md:self-start">
           {socialLinks.map(({ label, handle, href }) => (
             <li key={label}>
-              <Link
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group grid grid-cols-[6rem_1fr_auto] items-center gap-4 py-3 text-sm"
+              <Item
+                variant="outline"
+                render={
+                  <Link href={href} target="_blank" rel="noopener noreferrer" />
+                }
               >
-                <span className="text-muted-foreground">{label}</span>
-                <span className="underline-offset-4 group-hover:underline">
-                  {handle}
-                </span>
-                <ArrowUpRightIcon className="text-muted-foreground group-hover:text-foreground size-4 transition-colors" />
-              </Link>
+                <ItemContent>
+                  <ItemTitle>{label}</ItemTitle>
+                  <ItemDescription>{handle}</ItemDescription>
+                </ItemContent>
+                <ItemActions>
+                  <ArrowUpRightIcon
+                    aria-hidden="true"
+                    className="text-muted-foreground size-4"
+                  />
+                </ItemActions>
+              </Item>
             </li>
           ))}
         </ul>
